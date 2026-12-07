@@ -45,6 +45,36 @@ def interlock_set(iid: str, body: dict = Body(...)):
     return m.set_interlock(iid, bool(body.get("closed", True)))
 
 
+@router.get("/途中开盖口")
+def mid_door_get():
+    return m.get_mid_door_rule()
+
+
+@router.post("/途中开盖口")
+def mid_door_set(body: dict = Body(...)):
+    return m.set_mid_door_rule(str(body.get("口档", "")))
+
+
+@router.get("/停稳拒发闸")
+def stop_gate_get():
+    return m.get_stop_gate()
+
+
+@router.post("/停稳拒发闸")
+def stop_gate_set(body: dict = Body(...)):
+    return m.set_stop_gate(str(body.get("停稳拒发闸", "")))
+
+
+@router.get("/护罩时间条")
+def door_timeline():
+    return m.list_door_timeline()
+
+
+@router.get("/途中开盖账")
+def mid_door_records():
+    return m.list_mid_door_records()
+
+
 @router.get("/急停柱")
 def estop_get():
     return m.get_estop()
@@ -72,12 +102,17 @@ def goto(body: dict = Body(...)):
 
 @router.post("/半截令/起")
 def half_start(body: dict = Body(...)):
-    return m.start_half(str(body["axis_id"]), float(body["target"]))
+    return m.start_half(str(body["axis_id"]), float(body["target"]), body.get("label"))
 
 
 @router.post("/半截令/收")
 def half_finish(body: dict = Body(...)):
-    return m.finish_half(bool(body.get("commit", True)))
+    cid = body.get("指令号")
+    return m.finish_half(
+        bool(body.get("commit", True)),
+        int(cid) if cid is not None else None,
+        body.get("hold_ms"),
+    )
 
 
 @router.get("/半截令")

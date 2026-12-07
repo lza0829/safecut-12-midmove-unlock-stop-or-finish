@@ -8,6 +8,10 @@ export function formatResult(x) {
   if (x.结果) parts.push(String(x.结果));
   if (x.说明) parts.push(String(x.说明));
   if (x.指令号 != null) parts.push(`指令 ${x.指令号}`);
+  if (x.口档) parts.push(`口档 ${x.口档 === "void" ? "当场作废" : x.口档 === "complete" ? "仍许完结" : x.口档}`);
+  if (x.完结) parts.push(`完结 ${x.完结}`);
+  if (x.终角 != null) parts.push(`终角 ${Number(x.终角).toFixed(1)}`);
+  if (x.原目标 != null) parts.push(`原目标 ${Number(x.原目标).toFixed(1)}`);
   if (x.中点 != null) parts.push(`中点 ${x.中点}`);
   if (x.对齐 != null) parts.push(x.对齐 ? "合缝" : "撕裂");
   if (x.轴数 != null) parts.push(`轴 ${x.轴数}`);

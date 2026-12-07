@@ -7,6 +7,8 @@ import Jog from "./pages/Jog";
 import Segments from "./pages/Segments";
 import Estop from "./pages/Estop";
 import Interlocks from "./pages/Interlocks";
+import MidDoor from "./pages/MidDoor";
+import Unfinished from "./pages/Unfinished";
 import Half from "./pages/Half";
 import Recover from "./pages/Recover";
 import AxisState from "./pages/AxisState";
@@ -21,6 +23,8 @@ const links = [
   ["/segments", "轨迹段"],
   ["/estop", "急停柱"],
   ["/interlocks", "互锁环"],
+  ["/mid-door", "途中开盖口"],
+  ["/unfinished", "未完中途令"],
   ["/half", "半截令"],
   ["/recover", "恢复钥"],
   ["/state", "轴态灯"],
@@ -54,6 +58,8 @@ export default function App() {
           <Route path="/segments" element={<Segments />} />
           <Route path="/estop" element={<Estop />} />
           <Route path="/interlocks" element={<Interlocks />} />
+          <Route path="/mid-door" element={<MidDoor />} />
+          <Route path="/unfinished" element={<Unfinished />} />
           <Route path="/half" element={<Half />} />
           <Route path="/recover" element={<Recover />} />
           <Route path="/state" element={<AxisState />} />
